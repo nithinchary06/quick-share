@@ -1,12 +1,7 @@
 const mongoose = require("mongoose")
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(
-      `mongodb://localhost:27017/quick-share`,
-      {
-        useNewUrlParser: true,
-      },
-    )
+    const conn = await mongoose.connect(`mongodb://localhost:27017/quick-share`)
     console.log(`MongoDB Connected: ${conn.connection.host}`)
     mongoose.connection.once("open", () => {
       console.log("Successfully connected to MongoDB")

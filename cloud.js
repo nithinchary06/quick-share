@@ -1,9 +1,10 @@
-const cloudinary=new require('cloudinary').v2;
+require("dotenv").config()
+
+const cloudinary = new require("cloudinary").v2
 cloudinary.config({
-    cloud_name: "dxbcetv7j",    
-  api_key: "481137744182885",            
-  api_secret: "P1BIlWyoyM8NG3qq8HBzZnbKHeY",  
-});
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+})
 
-
-module.exports=cloudinary;
+module.exports = cloudinary
